@@ -10,6 +10,7 @@ import os
 import contextlib
 import time
 
+from .config import with_profile_of
 from .i18n import _
 
 VENDOR = 0x258A
@@ -281,7 +282,9 @@ class Mouse:
     def write_config(self, general, buttons, macros=None):
         """Grava tudo na mesma ordem que o programa oficial (Apply):
         bloco geral, macros e por fim o bloco de botões que aponta para elas.
-        macros: {índice: macro.Macro}. buttons=None grava só o bloco geral."""
+        macros: {índice: macro.Macro}. buttons=None grava só o bloco geral.
+        O perfil ativo mantém a própria marca (byte 152)."""
+        general = with_profile_of(general, self.read_general())
         self.write_block(self._block_cmd(CMD_GENERAL), general, GENERAL_LEN)
         if buttons is None:
             return
