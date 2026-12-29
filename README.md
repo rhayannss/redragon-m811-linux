@@ -25,7 +25,8 @@ No Wine, no Windows software. GTK4/libadwaita app plus a command line tool (`m81
   fire key and **macros** (recorder with editable delays)
 - Works wired and wireless; shows the battery level and warns when it is low, even with the app
   closed
-- Profiles (import/export), restore of the original and factory settings
+- Saved profiles with a game's name and icon (Steam, Lutris, app menu), import/export, restore
+  of the original and factory settings
 - The **Profile Button** under the mouse toggles between two profiles stored in the mouse; the app
   reads and writes the active one
 - Translated into English, Portuguese, Spanish, French, German, Italian, Russian, Chinese and
@@ -78,6 +79,8 @@ Interface em GTK4/libadwaita e uma linha de comando (`m811ctl`).
   O `make install` já o ativa; a opção do menu liga e desliga o serviço de verdade
   (`systemctl --user enable` / `disable` + `mask`)
 - **Identificar botão**: aperte um botão do mouse e ele acende na tela
+- **Perfis salvos** (primeira aba): guarde configurações com nome e o ícone de um jogo da Steam,
+  do Lutris ou do menu de aplicativos (ou qualquer imagem) e aplique com um clique
 - **Perfis**: exportar e importar `.json`
 - **Botão de perfil** (embaixo do mouse): alterna entre os **dois perfis** guardados no mouse, cada
   um com DPI, luz e botões próprios. O app lê e grava o perfil que estiver ativo; se a configuração
@@ -136,6 +139,12 @@ continuam funcionando.
 ```sh
 make test                          # testes
 ```
+
+## Créditos
+
+- **Max ([Faxydre](https://github.com/Faxydre/redragon-m811-linux))**: marca do perfil ativo
+  (byte 152) e perfil no rodapé, aviso antes de sobrescrever o outro perfil, aba de perfis salvos
+  com ícones de jogos, nomes das teclas conforme o layout do teclado e macros no `m811ctl save`.
 
 ## Licença
 

@@ -147,6 +147,12 @@ guardados no mouse, cada um com o seu bloco geral (DPI, cores, polling, luz) e d
 
 Os comandos `0x11`/`0x12` (`0x21`/`0x22` sem fio) leem e gravam **o perfil ativo**. Medido em
 16/12/2026, lendo o bloco geral a cada 0,7 s enquanto o botão era apertado: a cada aperto os blocos
-trocam entre os dois perfis. O byte 8 do bloco geral foi `0x64` num perfil e `0x00` no outro, e o
-byte 152 foi `0xa5`/`0x03`, mas ainda não se sabe se isso indica o número do perfil. Também não se
-sabe como escolher um perfil sem apertar o botão.
+trocam entre os dois perfis. O byte 8 do bloco geral foi `0x64` num perfil e `0x00` no outro.
+
+**Byte 152 = marca do perfil:** `0xa5` = perfil 1, `0x03` = perfil 2. Identificado por Max
+([Faxydre](https://github.com/Faxydre/redragon-m811-linux)), visto igual em dois mouses e
+batendo com a medição acima. Ao gravar, o app mantém a marca do perfil ativo (`with_profile_of`):
+copiar o bloco de um perfil para o outro com a marca junto deixaria os dois com a mesma marca.
+O app mostra o perfil ativo no rodapé e o acompanha (lê o bloco a cada 2 s).
+
+Não há comando conhecido para escolher um perfil: nem o programa oficial faz isso, só o botão.

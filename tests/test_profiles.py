@@ -41,6 +41,10 @@ class FakeMouse:
     def battery(self):
         return False, None
 
+    def power(self):
+        # (sem_fio, nível, estado da carga), como Mouse.power() desde a 0.5.5
+        return False, None, None
+
     def read_general(self):
         return self.profiles[self.active][0]
 
