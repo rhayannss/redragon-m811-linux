@@ -27,7 +27,7 @@ Não há checksum.
 | `0x40` | report 05: `05 40 01` | restaurar padrão de fábrica (o programa oficial manda e em seguida grava os blocos de fábrica) |
 | `0x80` | report 05 | consultado antes de ler/gravar; respondeu `01 01` sem fio |
 | `0x21` / `0x22` | report 08 | **sem fio**: bloco geral / botões (mesmo conteúdo de `0x11` / `0x12`) |
-| `0x90` | report 05 | conexão e bateria: `10 02` no cabo, `11 <nível %>` sem fio (ex.: `11 63` = 99 %); consultado a cada ~30 s |
+| `0x90` | report 05 | conexão e bateria: sem fio `11 <nível %>` (ex.: `11 63` = 99 %); no cabo `10 <estado>` sem nível: `01` carregando (visto a partir de 17 %), `02` provavelmente carga completa. **Com o cabo ligado o receptor também responde, mas com `11 64` (100 %) mesmo com a bateria baixa**: ler pelo cabo. Consultado a cada ~30 s |
 
 **Sem fio** (receptor `258a:002f`; no cabo é `002e`) o programa oficial lê e grava os
 blocos com `0x21` (geral) e `0x22` (botões) em vez de `0x11`/`0x12`; o conteúdo é o mesmo.

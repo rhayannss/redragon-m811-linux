@@ -26,6 +26,7 @@ CMD_GENERAL = 0x11
 CMD_BUTTONS = 0x12
 CMD_MACRO = 0x30
 CMD_STATUS = 0x90
+CHARGING, CHARGED = 0x01, 0x02   # estado da carga no cabo (status 0x90)
 # Pelo receptor sem fio os blocos usam outros comandos (capturado do programa oficial):
 WIRELESS_CMD = {CMD_GENERAL: 0x21, CMD_BUTTONS: 0x22}
 
@@ -74,8 +75,18 @@ def list_hidraw():
     return found
 
 
+def _prefer(candidates):
+    """Entre os (caminho, pid) encontrados, prefere o cabo: com o cabo ligado o receptor
+    continua respondendo, mas informa 100 % de bateria enquanto o mouse carrega."""
+    for path, pid in candidates:
+        if pid == PID_WIRED:
+            return path, pid
+    return candidates[0] if candidates else None
+
+
 def find_hidraw():
-    """Devolve (caminho, pid) do hidraw da interface de configuração."""
+    """Devolve (caminho, pid) do hidraw da interface de configuração (o cabo, se houver)."""
+    found = []
     for path in sorted(glob.glob("/sys/class/hidraw/hidraw*")):
         try:
             with open(os.path.join(path, "device", "uevent")) as f:
@@ -92,7 +103,10 @@ def find_hidraw():
             continue
         iface = os.path.realpath(os.path.join(path, "device", ".."))
         if iface.rsplit(".", 1)[-1] == str(CONFIG_INTERFACE):
-            return "/dev/" + os.path.basename(path), pid
+            found.append(("/dev/" + os.path.basename(path), pid))
+    best = _prefer(found)
+    if best:
+        return best
     raise DeviceNotFound(_("Redragon Aatrox Pro mouse (258a:002e/002f) not found. "
                            "Is the receiver or cable connected?"))
 
@@ -207,16 +221,24 @@ class Mouse:
     def wireless(self):
         return self.pid == PID_WIRELESS
 
-    def battery(self):
-        """(sem_fio, nível em %) a partir do status 0x90.
+    def power(self):
+        """(sem_fio, nível em %, estado da carga) a partir do status 0x90.
 
-        Observado: no cabo `05 90 10 02`, sem fio `05 90 11 63` (0x63 = 99 %).
-        No cabo o nível não vem (o mouse está carregando): devolve None."""
+        Sem fio: `05 90 11 <nível>` (0x63 = 99 %). No cabo: `05 90 10 <estado>`, sem nível;
+        observado `01` enquanto carregava (a partir de 17 %) e `02` quando o mouse vivia no
+        cabo, provavelmente bateria cheia (CHARGING / CHARGED). Com o cabo ligado o receptor responde `11 64` (100 %) mesmo
+        com a bateria baixa, por isso find_hidraw prefere o cabo."""
         st = self.status()
         if len(st) < 4 or st[1] != CMD_STATUS:
-            return None, None
+            return None, None, None
         wireless = bool(st[2] & 0x01)
-        level = st[3] if wireless and st[3] <= 100 else None
+        if wireless:
+            return True, (st[3] if st[3] <= 100 else None), None
+        return False, None, st[3]
+
+    def battery(self):
+        """(sem_fio, nível em %); no cabo o nível é None."""
+        wireless, level, _charge = self.power()
         return wireless, level
 
     def _block_cmd(self, cmd):

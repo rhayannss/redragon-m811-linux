@@ -14,7 +14,7 @@ from .config import (BINDABLE_KEYS, DPI_STEPS, FIRE_SPEED, FIRE_TIMES, SPECIAL, 
                      MAX_DPI_LEVELS, MEDIA, MEDIA_NAMES, MODIFIERS, MOUSE_FUNCS,
                      NUMBER_TO_SLOT, PALETTE_NAMES, POLLING, SLOT_TO_NUMBER, T_KEY, T_MACRO,
                      T_MEDIA, T_MOUSE, Binding, Buttons, General, key_name)
-from .device import CONFIG_INTERFACE, DeviceNotFound, Mouse, find_hidraw, list_hidraw  # noqa: E402
+from .device import CHARGED, CHARGING, CONFIG_INTERFACE, DeviceNotFound, Mouse, find_hidraw, list_hidraw  # noqa: E402
 from .diagram import MouseDiagram  # noqa: E402
 from .i18n import N_, _  # noqa: E402
 from .keymap import MODIFIER_BITS, hid_from_gdk_keycode  # noqa: E402
@@ -709,7 +709,7 @@ class Window(Adw.ApplicationWindow):
         if self.mouse is None:
             return True
         try:
-            wireless, level = self.mouse.battery()
+            wireless, level, charge = self.mouse.power()
         except OSError:
             if reconnect:
                 self._reconnect()   # o dispositivo sumiu (cabo ↔ sem fio)
@@ -719,6 +719,10 @@ class Window(Adw.ApplicationWindow):
             bat = _("Battery {n}%").format(n=level)
         elif wireless:
             bat = _("Wireless")
+        elif charge == CHARGING:
+            bat = _("Wired, charging")
+        elif charge == CHARGED:
+            bat = _("Wired, fully charged")
         else:
             bat = _("Wired")
         self.status_label.set_label(f"{bat} · " + _("Firmware {version}").format(

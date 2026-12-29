@@ -5,7 +5,7 @@ import sys
 from . import factory, i18n, profile
 from .config import (LAYOUT, LED_MODES, LEVEL_MAX, PALETTE_NAMES, POLLING, SLOT_TO_NUMBER,
                      Buttons, General)
-from .device import DeviceNotFound, Mouse
+from .device import CHARGED, CHARGING, DeviceNotFound, Mouse
 from .i18n import _
 
 MODE_BY_NAME = {"streaming": 1, "steady": 2, "breathing": 3}
@@ -32,9 +32,13 @@ def cmd_info(args):
     with m:
         print(_("Device: {path} (258a:{pid})  firmware {fw}").format(
             path=m.path, pid=f"{m.pid:04x}", fw=m.firmware()))
-        wireless, level = m.battery()
+        wireless, level, charge = m.power()
     if wireless:
         print(_("Wireless, battery {n}%").format(n=level if level is not None else "?"))
+    elif charge == CHARGING:
+        print(_("Wired, charging"))
+    elif charge == CHARGED:
+        print(_("Wired, fully charged"))
     else:
         print(_("Wired"))
     print(_("Polling: {hz} Hz (code {code})").format(hz=g.polling_hz or "?",

@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: redragon-m811-linux\n"
 "Report-Msgid-Bugs-To: https://github.com/rhayannss/redragon-m811-linux/"
 "issues\n"
-"POT-Creation-Date: 2026-12-16 14:26-0300\n"
+"POT-Creation-Date: 2026-12-29 20:00-0300\n"
 "PO-Revision-Date: 2026-12-16 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
@@ -44,7 +44,7 @@ msgstr "проверить один раз и выйти"
 msgid "send a test notification"
 msgstr "отправить тестовое уведомление"
 
-#: m811/cli.py:25 m811/cli.py:47 m811/gui.py:662
+#: m811/cli.py:25 m811/cli.py:51 m811/gui.py:662
 msgid ""
 "Wireless: the mouse doesn't send its button settings. Connect the cable once "
 "so the app can read them."
@@ -63,86 +63,94 @@ msgid "Wireless, battery {n}%"
 msgstr "Без провода, батарея {n}%"
 
 #: m811/cli.py:39 m811/gui.py:723
+msgid "Wired, charging"
+msgstr "По кабелю, заряжается"
+
+#: m811/cli.py:41 m811/gui.py:725
+msgid "Wired, fully charged"
+msgstr "По кабелю, заряжена"
+
+#: m811/cli.py:43 m811/gui.py:727
 msgid "Wired"
 msgstr "По кабелю"
 
-#: m811/cli.py:40
+#: m811/cli.py:44
 #, python-brace-format
 msgid "Polling: {hz} Hz (code {code})"
 msgstr "Опрос: {hz} Hz (код {code})"
 
-#: m811/cli.py:45
+#: m811/cli.py:49
 #, python-brace-format
 msgid "Lighting: {mode}"
 msgstr "Подсветка: {mode}"
 
-#: m811/cli.py:51
+#: m811/cli.py:55
 msgid "(buttons: last settings seen; the mouse doesn't send them wirelessly)"
 msgstr ""
 "(кнопки: последние известные настройки; без провода мышь их не передаёт)"
 
-#: m811/cli.py:52
+#: m811/cli.py:56
 msgid "Buttons (Redragon numbering):"
 msgstr "Кнопки (нумерация Redragon):"
 
-#: m811/cli.py:56
+#: m811/cli.py:60
 msgid "Other memory positions:"
 msgstr "Другие ячейки памяти:"
 
-#: m811/cli.py:63
+#: m811/cli.py:67
 #, python-brace-format
 msgid "Profile saved to {path}"
 msgstr "Профиль сохранён в {path}"
 
-#: m811/cli.py:73
+#: m811/cli.py:77
 msgid "Profile written to the mouse."
 msgstr "Профиль записан в мышь."
 
-#: m811/cli.py:86 m811/gui.py:1059
+#: m811/cli.py:90 m811/gui.py:1063
 msgid "Factory defaults restored"
 msgstr "Заводские настройки восстановлены"
 
-#: m811/cli.py:126
+#: m811/cli.py:130
 msgid "Lighting updated."
 msgstr "Подсветка обновлена."
 
-#: m811/cli.py:132
+#: m811/cli.py:136
 msgid "Configures the Redragon Aatrox Pro (M811RGB-PRO, 258a:002e) mouse."
 msgstr "Настраивает мышь Redragon Aatrox Pro (M811RGB-PRO, 258a:002e)."
 
-#: m811/cli.py:135
+#: m811/cli.py:139
 msgid "show the current settings"
 msgstr "показать текущие настройки"
 
-#: m811/cli.py:137
+#: m811/cli.py:141
 msgid "save the mouse settings to a .json profile"
 msgstr "сохранить настройки мыши в профиль .json"
 
-#: m811/cli.py:140
+#: m811/cli.py:144
 msgid "write a .json profile to the mouse"
 msgstr "записать профиль .json в мышь"
 
-#: m811/cli.py:144
+#: m811/cli.py:148
 msgid "restore the settings saved on the first run"
 msgstr "восстановить настройки, сохранённые при первом запуске"
 
-#: m811/cli.py:146
+#: m811/cli.py:150
 msgid "restore the factory defaults"
 msgstr "сбросить к заводским настройкам"
 
-#: m811/cli.py:148
+#: m811/cli.py:152
 msgid "set the DPI levels (1 to 5 values, 50–26000)"
 msgstr "задать уровни DPI (от 1 до 5 значений, 50–26000)"
 
-#: m811/cli.py:151
+#: m811/cli.py:155
 msgid "report rate"
 msgstr "частота опроса"
 
-#: m811/cli.py:154
+#: m811/cli.py:158
 msgid "lighting mode"
 msgstr "режим подсветки"
 
-#: m811/cli.py:165
+#: m811/cli.py:169
 #, python-brace-format
 msgid "error: {error}"
 msgstr "ошибка: {error}"
@@ -471,7 +479,7 @@ msgstr "Другое ({code})"
 msgid "At least one button must be \"Left click\"."
 msgstr "Хотя бы одной кнопке должен быть назначен «Левый щелчок»."
 
-#: m811/device.py:96
+#: m811/device.py:110
 msgid ""
 "Redragon Aatrox Pro mouse (258a:002e/002f) not found. Is the receiver or "
 "cable connected?"
@@ -479,7 +487,7 @@ msgstr ""
 "Мышь Redragon Aatrox Pro (258a:002e/002f) не найдена. Подключены ли приёмник "
 "или кабель?"
 
-#: m811/device.py:130
+#: m811/device.py:144
 #, python-brace-format
 msgid ""
 "No permission to access {path}. Install the udev rule (60-redragon-"
@@ -501,7 +509,7 @@ msgstr "левая сторона (передом влево)"
 msgid "top view"
 msgstr "вид сверху"
 
-#: m811/gui.py:60 m811/gui.py:1020 m811/gui.py:1052
+#: m811/gui.py:60 m811/gui.py:1024 m811/gui.py:1056
 msgid "Cancel"
 msgstr "Отменить"
 
@@ -802,82 +810,82 @@ msgstr "Батарея {n}%"
 msgid "Wireless"
 msgstr "Без провода"
 
-#: m811/gui.py:724
+#: m811/gui.py:728
 #, python-brace-format
 msgid "Firmware {version}"
 msgstr "Прошивка {version}"
 
-#: m811/gui.py:761
+#: m811/gui.py:765
 #, python-brace-format
 msgid "Macro: {keys}"
 msgstr "Макрос: {keys}"
 
-#: m811/gui.py:769
+#: m811/gui.py:773
 msgid "1 button uses the Windows multimedia format, which Linux ignores"
 msgstr ""
 "1 кнопка использует мультимедийный формат Windows, который Linux игнорирует"
 
-#: m811/gui.py:770
+#: m811/gui.py:774
 #, python-brace-format
 msgid "{n} buttons use the Windows multimedia format, which Linux ignores"
 msgstr ""
 "Кнопок с мультимедийным форматом Windows, который Linux игнорирует: {n}"
 
-#: m811/gui.py:777
+#: m811/gui.py:781
 msgid "Converted. Click Apply to save it to the mouse"
 msgstr "Преобразовано. Нажмите «Применить», чтобы сохранить в мышь"
 
-#: m811/gui.py:918
+#: m811/gui.py:922
 #, python-brace-format
 msgid "{names} (same function)"
 msgstr "{names} (одна и та же функция)"
 
-#: m811/gui.py:933
+#: m811/gui.py:937
 #, python-brace-format
 msgid "Error while saving: {error}"
 msgstr "Ошибка при сохранении: {error}"
 
-#: m811/gui.py:952
+#: m811/gui.py:956
 msgid "Saved, but the mouse returned different values"
 msgstr "Сохранено, но мышь вернула другие значения"
 
-#: m811/gui.py:965
+#: m811/gui.py:969
 msgid "Settings applied"
 msgstr "Настройки применены"
 
-#: m811/gui.py:969
+#: m811/gui.py:973
 msgid "M811 profile (*.json)"
 msgstr "Профиль M811 (*.json)"
 
-#: m811/gui.py:975
+#: m811/gui.py:979
 msgid "m811-profile"
 msgstr "profil-m811"
 
-#: m811/gui.py:985
+#: m811/gui.py:989
 msgid "Connect the cable once so the app can read the buttons first"
 msgstr "Сначала один раз подключите кабель, чтобы приложение прочитало кнопки"
 
-#: m811/gui.py:997
+#: m811/gui.py:1001
 msgid "Profile exported"
 msgstr "Профиль экспортирован"
 
-#: m811/gui.py:998
+#: m811/gui.py:1002
 msgid "Export profile"
 msgstr "Экспорт профиля"
 
-#: m811/gui.py:1013
+#: m811/gui.py:1017
 msgid "Profile loaded. Click Apply to save it to the mouse"
 msgstr "Профиль загружен. Нажмите «Применить», чтобы сохранить его в мышь"
 
-#: m811/gui.py:1014
+#: m811/gui.py:1018
 msgid "Import profile"
 msgstr "Импорт профиля"
 
-#: m811/gui.py:1017
+#: m811/gui.py:1021
 msgid "Restore original settings?"
 msgstr "Восстановить исходные настройки?"
 
-#: m811/gui.py:1018
+#: m811/gui.py:1022
 msgid ""
 "Saves to the mouse the settings it had the first time this program was "
 "opened."
@@ -885,19 +893,19 @@ msgstr ""
 "Записывает в мышь настройки, которые были у неё при первом запуске этой "
 "программы."
 
-#: m811/gui.py:1021 m811/gui.py:1053
+#: m811/gui.py:1025 m811/gui.py:1057
 msgid "Restore"
 msgstr "Восстановить"
 
-#: m811/gui.py:1032
+#: m811/gui.py:1036
 msgid "Original settings restored"
 msgstr "Исходные настройки восстановлены"
 
-#: m811/gui.py:1039
+#: m811/gui.py:1043
 msgid "Couldn't change the battery service (systemctl --user)"
 msgstr "Не удалось изменить службу батареи (systemctl --user)"
 
-#: m811/gui.py:1042
+#: m811/gui.py:1046
 #, python-brace-format
 msgid ""
 "Warning on: you'll be notified at {low}% and {critical}%, even with the app "
@@ -906,15 +914,15 @@ msgstr ""
 "Предупреждение включено: уведомление при {low}% и {critical}%, даже при "
 "закрытом приложении"
 
-#: m811/gui.py:1044
+#: m811/gui.py:1048
 msgid "Low battery warning turned off"
 msgstr "Предупреждение о низком заряде отключено"
 
-#: m811/gui.py:1047
+#: m811/gui.py:1051
 msgid "Restore factory defaults?"
 msgstr "Сбросить к заводским настройкам?"
 
-#: m811/gui.py:1048
+#: m811/gui.py:1052
 msgid ""
 "DPI 1000/2000/4000/8000/26000, 1000 Hz, colorful lighting, side buttons 1–8 "
 "as the number keys and the buttons behind the wheel as DPI +/−. Your button "
@@ -924,7 +932,7 @@ msgstr ""
 "кнопки 1–8 — цифровые клавиши, кнопки за колесом — DPI +/−. Настройки кнопок "
 "будут потеряны; сначала экспортируйте профиль, если хотите их сохранить."
 
-#: m811/gui.py:1084
+#: m811/gui.py:1088
 msgid ""
 "Native configurator for the Redragon Aatrox Pro (M811RGB-PRO, 258a:002e) "
 "mouse. Independent project, not affiliated with Redragon."
@@ -932,7 +940,7 @@ msgstr ""
 "Нативный конфигуратор для мыши Redragon Aatrox Pro (M811RGB-PRO, 258a:002e). "
 "Независимый проект, не связанный с Redragon."
 
-#: m811/gui.py:1087
+#: m811/gui.py:1091
 msgid "translator-credits"
 msgstr ""
 
